@@ -184,14 +184,14 @@
 
       <div class="pole">
         <span class="hl" style="display:block;font-weight:600;font-size:15px;margin-bottom:4px;">Na co si u mě dát pozor</span>
-        <p class="napoveda">Zaklikni, co platí. Pošle se to jen tomu, kdo si tě vylosuje.</p>
+        <p class="napoveda">Zaklikni, co platí. Pošle se to jen tvému Ježíškovi.</p>
         <div class="stitky" id="stitky"></div>
       </div>
 
       <div class="pole">
         <label class="hl" for="nechce">Ještě něco?</label>
-        <p class="napoveda">Třeba na co máš alergii, nebo cokoli dalšího, čím by tě dárek spíš potrápil než potěšil.</p>
-        <textarea id="nechce" maxlength="600" placeholder="např. alergie na ořechy, nepiju kávu, levanduli nesnáším, hrnků mám plnou skříň…"></textarea>
+        <p class="napoveda">Třeba na co máš alergii, nebo cokoli dalšího, čím by tě dárek spíš potrápil než potěšil. Můžeš připsat i třeba to, co by ti naopak radost udělalo, nebo nějaké další relevantní informace.</p>
+        <textarea id="nechce" maxlength="600" placeholder="např. alergie na ořechy, nepiju kávu, nesnáším levanduli, hrnků mám plnou skříň,…"></textarea>
       </div>
 
       <button type="submit" class="hlavni" id="odeslat">Přihlásit se do losování</button>
@@ -224,7 +224,7 @@
     </div>
   </section>
 
-  <footer>Tajný Ježíšek · co napíšeš, dostane jen ten, kdo si tě vylosuje</footer>
+  <footer>Tajný Ježíšek · vše, co napíšeš se dozví jen tvůj Ježíšek</footer>
 </main>
 
 <script>
@@ -388,7 +388,7 @@
         return;
       }
       if (odp.rozlosovano) {
-        $('stavHotovoText').textContent = 'Byl(a) jsi poslední – Ježíšek právě rozlosoval! E-mail s tvým obdarovaným už je na cestě na ' + email + '. Mrkni i do spamu.';
+        $('stavHotovoText').textContent = 'Byl(a) jsi poslední – Ježíšek bude brzy losovat! E-mail s tvým obdarovaným už je na cestě na ' + email + '. Mrkni i do spamu.';
       } else {
         $('stavHotovoText').textContent = 'Až se přihlásí všichni, přijde ti na ' + email + ' e-mail s tím, koho obdarováváš. Mrkni pak i do spamu.';
       }
