@@ -158,7 +158,7 @@
     <!-- Formulář -->
     <form id="formular" hidden novalidate>
       <h2>Přihlas se do losování</h2>
-      <p class="uvod">Vyber svoje jméno, zadej e-mail a napiš, co ti rozhodně nemá nikdo dávat.
+      <p class="uvod">Vyber svoje jméno, zadej e-mail a napiš, na co si má u tebe Ježíšek dát pozor.
         Až se přihlásí všichni, Ježíšek rozlosuje dvojice a každému přijde e-mail, koho obdarovává
         a na co si u něj dát pozor.</p>
 
@@ -183,15 +183,15 @@
       </div>
 
       <div class="pole">
-        <span class="hl" style="display:block;font-weight:600;font-size:15px;margin-bottom:4px;">Co mi rozhodně nedávejte</span>
+        <span class="hl" style="display:block;font-weight:600;font-size:15px;margin-bottom:4px;">Na co si u mě dát pozor</span>
         <p class="napoveda">Zaklikni, co platí. Pošle se to jen tomu, kdo si tě vylosuje.</p>
         <div class="stitky" id="stitky"></div>
       </div>
 
       <div class="pole">
         <label class="hl" for="nechce">Ještě něco?</label>
-        <p class="napoveda">Cokoli dalšího, čím by tě dárek spíš potrápil než potěšil.</p>
-        <textarea id="nechce" maxlength="600" placeholder="např. nepiju kávu, levanduli nesnáším, hrnků mám plnou skříň…"></textarea>
+        <p class="napoveda">Třeba na co máš alergii, nebo cokoli dalšího, čím by tě dárek spíš potrápil než potěšil.</p>
+        <textarea id="nechce" maxlength="600" placeholder="např. alergie na ořechy, nepiju kávu, levanduli nesnáším, hrnků mám plnou skříň…"></textarea>
       </div>
 
       <button type="submit" class="hlavni" id="odeslat">Přihlásit se do losování</button>
@@ -232,14 +232,13 @@
   'use strict';
 
   const OMEZENI = [
-    'Vegetarián/ka',
-    'Vegan/ka',
-    'Bez lepku',
+    'Bez masa',
     'Bez laktózy',
-    'Alergie na ořechy',
+    'Alergie (upřesním níže)',
     'Žádný alkohol',
     'Žádná čokoláda',
     'Žádné sladkosti',
+    'Žádné jedlé produkty',
     'Žádná kosmetika ani parfémy',
     'Žádné svíčky',
     'Žádné dekorace a „lapače prachu“',
@@ -372,6 +371,10 @@
 
     if (!jmeno) return chyba('Vyber prosím svoje jméno.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return chyba('Zkontroluj prosím e-mail, nevypadá úplně správně.');
+    if (omezeni.some(o => o.indexOf('Alergie') === 0) && !nechce) {
+      $('nechce').focus();
+      return chyba('Zaškrtl(a) jsi alergii – napiš prosím do políčka „Ještě něco?“, na co.');
+    }
 
     const btn = $('odeslat');
     btn.disabled = true;
